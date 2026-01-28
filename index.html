@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>XR Market - Puffs JNR</title>
+
+  <audio id="intro-audio" preload="auto" loop>
+    <source src="intro.mp3" type="audio/mpeg">
+  </audio>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash" class="splash-screen">
+    <div class="splash-content">
+      <img src="flyer2puff.jpg" alt="XR Market" class="splash-image">
+      <div class="splash-loader">
+        <div class="loader-bar"></div>
+      </div>
+      <p class="splash-text">Chargement...</p>
+    </div>
+  </div>
+
+  <div class="background"></div>
+
+  <div class="container">
+
+    <!-- 🏠 MENU PRINCIPAL -->
+    <div id="tab-menu" class="tab-content active">
+      <header>
+        <div class="logo-container">
+          <img src="logo.jpg" alt="XR Market" class="main-logo" onerror="this.style.display='none'">
+        </div>
+        <h1>XR Market</h1>
+        <p class="subtitle">Puffs JNR Premium - Bruay-la-Buissière</p>
+      </header>
+
+      <!-- Catégories -->
+      <div class="categories">
+        <button class="cat active" data-cat="all">
+          <span class="cat-icon">🔥</span>
+          <span>Tous</span>
+        </button>
+        <button class="cat" data-cat="16k">
+          <span class="cat-icon">💎</span>
+          <span>16K</span>
+        </button>
+        <button class="cat" data-cat="18k">
+          <span class="cat-icon">👑</span>
+          <span>18K</span>
+        </button>
+      </div>
+
+      <!-- Grille produits -->
+      <div class="products" id="products-container">
+        <div class="loading">Chargement...</div>
+      </div>
+
+      <!-- SECTIONS SUPPLÉMENTAIRES -->
+
+      <!-- 📦 COMMENT COMMANDER -->
+      <section class="info-section">
+        <h2 class="section-title">📦 Comment commander ?</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-icon">👆</div>
+            <h3>Choisis ton puff</h3>
+            <p>Sélectionne JNR 16K ou 18K</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-icon">📸</div>
+            <h3>Contacte sur Snap</h3>
+            <p>Envoie un message à enzoxr.59</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-icon">🚗</div>
+            <h3>Livraison ou sur place</h3>
+            <p>On s'arrange ensemble</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-icon">🎉</div>
+            <h3>Récupère ton produit</h3>
+            <p>Profite de tes puffs !</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⭐ POURQUOI XR MARKET -->
+      <section class="info-section">
+        <h2 class="section-title">⭐ Pourquoi XR Market ?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Livraison rapide</h3>
+            <p>Service express autour de Bruay-la-Buissière</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>100% authentique</h3>
+            <p>Produits JNR originaux garantis</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Prix imbattables</h3>
+            <p>10€ seulement par puff</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Réponse rapide</h3>
+            <p>Disponible sur Snap 7j/7</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ❓ FAQ -->
+      <section class="info-section">
+        <h2 class="section-title">❓ Questions fréquentes</h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-icon">🔋</span>
+              <strong>Combien de temps ça dure ?</strong>
+            </div>
+            <div class="faq-answer">
+              Le JNR 16K offre 16000 bouffées et le 18K jusqu'à 18000 bouffées ! 
+              Ça dure plusieurs semaines selon ton usage.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-icon">🚗</span>
+              <strong>Comment se passe la livraison ?</strong>
+            </div>
+            <div class="faq-answer">
+              Livraison gratuite autour de Bruay-la-Buissière ! 
+              Tu peux aussi venir récupérer sur place. On s'arrange par Snap.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-icon">🍓</span>
+              <strong>Quels goûts sont disponibles ?</strong>
+            </div>
+            <div class="faq-answer">
+              Plus de 15 saveurs disponibles : Fraise, Mangue, Cola, Ice, Pastèque, 
+              Raisin, Cerise, Blueberry, Energy Drink, Menthe et bien plus ! 
+              DM pour la liste complète.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-icon">🔌</span>
+              <strong>C'est rechargeable ?</strong>
+            </div>
+            <div class="faq-answer">
+              Oui ! Les JNR 16K et 18K sont rechargeables en USB-C. 
+              Batterie longue durée incluse.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 📸 CTA FINAL -->
+      <section class="cta-section">
+        <div class="cta-card">
+          <h2>🔥 Prêt à commander ?</h2>
+          <p>Contacte-moi maintenant sur Snapchat</p>
+          <a href="https://snapchat.com/add/enzoxr.59" target="_blank" class="cta-button">
+            📸 enzoxr.59
+          </a>
+          <p class="cta-footer">⚡ Réponse rapide • 🔒 Sérieux • 🤫 Discret</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ℹ️ INFOS - VERSION AMÉLIORÉE -->
+    <div id="tab-infos" class="tab-content">
+      <div class="page-card-improved">
+
+        <!-- Header avec logo -->
+        <div class="info-header">
+          <div class="logo-container-small">
+            <img src="logo.jpg" alt="XR Market" class="info-logo" onerror="this.style.display='none'">
+          </div>
+          <h1>Infos & Contact</h1>
+          <div class="header-decoration"></div>
+        </div>
+
+        <!-- Carte produit principale -->
+        <div class="product-highlight-card">
+          <div class="highlight-badge">🔥 Produits Premium</div>
+          <h2>PUFFS JNR 16K & 18K</h2>
+          <p class="highlight-description">
+            Je propose des <strong>puffs JNR</strong> de qualité premium,
+            avec de <strong>nombreux goûts disponibles</strong> ! 💨
+          </p>
+        </div>
+
+        <!-- Grille d'informations -->
+        <div class="info-cards-grid">
+          <div class="info-mini-card">
+            <div class="mini-card-icon">💶</div>
+            <div class="mini-card-content">
+              <h3>Prix</h3>
+              <p>10€ l'unité</p>
+            </div>
+          </div>
+
+          <div class="info-mini-card">
+            <div class="mini-card-icon">📍</div>
+            <div class="mini-card-content">
+              <h3>Localisation</h3>
+              <p>Bruay-la-Buissière</p>
+            </div>
+          </div>
+
+          <div class="info-mini-card">
+            <div class="mini-card-icon">🚗</div>
+            <div class="mini-card-content">
+              <h3>Livraison</h3>
+              <p>Possible autour de la zone</p>
+            </div>
+          </div>
+
+          <div class="info-mini-card">
+            <div class="mini-card-icon">🤝</div>
+            <div class="mini-card-content">
+              <h3>Sur place</h3>
+              <p>Également disponible</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section contact améliorée -->
+        <div class="contact-section-improved">
+          <div class="contact-intro">
+            <h2>📲 Comment me contacter ?</h2>
+            <p>Pour commander ou avoir des infos sur les goûts disponibles</p>
+          </div>
+
+          <!-- Bouton Snap principal -->
+          <div class="snap-button-container">
+            <a href="https://snapchat.com/add/enzoxr.59" target="_blank" class="snap-button-large">
+              <div class="snap-icon">📸</div>
+              <div class="snap-info">
+                <span class="snap-label">Snapchat</span>
+                <span class="snap-username">enzoxr.59</span>
+              </div>
+              <div class="snap-arrow">→</div>
+            </a>
+          </div>
+
+          <!-- Badges de confiance -->
+          <div class="trust-badges">
+            <div class="trust-badge">
+              <span class="badge-icon">⚡</span>
+              <span class="badge-text">Réponse rapide</span>
+            </div>
+            <div class="trust-badge">
+              <span class="badge-icon">🔒</span>
+              <span class="badge-text">Sérieux</span>
+            </div>
+            <div class="trust-badge">
+              <span class="badge-icon">🤫</span>
+              <span class="badge-text">Discret</span>
+            </div>
+          </div>
+
+          <!-- CTA final -->
+          <div class="final-cta">
+            <p class="cta-text">👉 N'hésite pas à ajouter et venir en DM !</p>
+            <p class="cta-subtext">Je réponds rapidement à toutes les questions 💬</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL PRODUIT -->
+  <div id="product-modal" class="product-modal">
+    <div class="product-modal-content">
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+      <div id="modal-product-details"></div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BOTTOM -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="menu">
+      <span class="icon">🏠</span>
+      <span class="label">Menu</span>
+    </button>
+
+    <button class="nav-item" data-tab="infos">
+      <span class="icon">ℹ️</span>
+      <span class="label">Infos</span>
+    </button>
+
+    <button class="nav-item action" id="sound-toggle">🔇</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
